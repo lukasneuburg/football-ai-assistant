@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: f2-training
+
+  datasource:
+    url: jdbc:sqlite:${F2_DATA_DIR:./data}/f2-training.db
+    driver-class-name: org.sqlite.JDBC
+
+  flyway:
+    enabled: true
+
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
